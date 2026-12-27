@@ -23,6 +23,16 @@ What the installer sets up automatically:
 
 ---
 
+## Android App (APK)
+
+Download the companion Android APK from the official Google Drive folder:
+
+- **[Download Android APK (Google Drive)](https://drive.google.com/drive/folders/1aDabI2Fs1nir1usafsEqUC8PEIvkIzck?usp=drive_link)**
+
+*(If access is restricted, request access from the folder page and install the downloaded APK on your Android phone.)*
+
+---
+
 ## Features
 
 ### Phone → Laptop Control
