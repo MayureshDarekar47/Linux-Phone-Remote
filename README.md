@@ -137,6 +137,9 @@ Want to use **Phone Remote** over mobile data or a different Wi-Fi network witho
 ```bash
 curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up
 ```
+- If Tailscale is not installed yet, this installs it and prints a **login link** — open it in your browser and sign in.
+- If Tailscale is already installed and signed in, it keeps your existing setup safely.
+
 Check your laptop's Tailscale IP (`100.x.x.x`):
 ```bash
 tailscale ip -4
