@@ -8,15 +8,15 @@ Control your **Linux laptop** from your **Android phone**, and control your **An
 
 ## Install on Linux (1 Command)
 
-Supports **Ubuntu / Debian / Linux Mint / Pop!_OS** (`x86_64` / `amd64`, **Python 3.10–3.14** — no GitHub login required).
+Supports **Ubuntu / Debian / Linux Mint / Pop!_OS / Arch / Manjaro / EndeavourOS / Fedora / openSUSE** (`x86_64` / `amd64`, **Python 3.10–3.14** — no GitHub login required).
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MayureshDarekar47/Linux-Phone-Remote/main/install.sh | bash
 ```
 
 What the installer sets up automatically:
-- Downloads and installs the latest `phone-remote` `.deb` package and required dependencies
-- Opens firewall ports (`8765/tcp` & `8766/udp`) automatically if `ufw` is active
+- Auto-detects your distro (`apt`, `pacman`, `dnf`, or `zypper`) and installs the matching package & dependencies
+- Opens firewall ports (`8765/tcp` & `8766/udp`) automatically if `ufw` or `firewalld` is active
 - Configures Wayland `ydotool` input permission when needed *(log out & back in once after install)*
 - Enables the background autostart service (`phone-remote.service`)
 - Launches the **Phone Remote** GTK4 Desktop App
@@ -77,7 +77,7 @@ Download the companion Android APK from the official Google Drive folder:
 
 | Component | Support |
 | --- | --- |
-| **Linux Distros** | Ubuntu 22.04 / 24.04 / 26.04, Debian 12 / 13, Linux Mint, Pop!_OS |
+| **Linux Distros** | Ubuntu 22.04 / 24.04 / 26.04, Debian 12 / 13, Linux Mint, Pop!_OS, Arch, Manjaro, EndeavourOS, Fedora, openSUSE |
 | **Architecture** | `x86_64` (`amd64`) |
 | **Python Versions** | 3.10, 3.11, 3.12, 3.13, 3.14 (compiled native binaries included) |
 | **Display Sessions** | Wayland (Hyprland, GNOME, KDE) & X11 |
@@ -119,10 +119,19 @@ Close and reopen the **Phone Remote** Desktop App window after updating.
 
 ## Uninstall
 
+**Ubuntu / Debian / Mint / Pop!_OS:**
 ```bash
 systemctl --user disable --now phone-remote.service 2>/dev/null || true
 pkill -f "phone-remote-app|_pr_desktop" 2>/dev/null || true
 sudo apt remove --purge -y phone-remote
+rm -rf "$HOME/.config/phone-remote"
+```
+
+**Arch / Fedora / openSUSE:**
+```bash
+systemctl --user disable --now phone-remote.service 2>/dev/null || true
+pkill -f "phone-remote-app|_pr_desktop" 2>/dev/null || true
+sudo rm -rf /opt/phone-remote /usr/bin/phone-remote-app /usr/bin/phone-remote-server /usr/bin/phone-remote-enable-service /usr/bin/phone-remote-update /usr/lib/systemd/user/phone-remote.service /usr/share/applications/phone-remote.desktop /usr/share/applications/com.mayuresh.PhoneRemote.desktop
 rm -rf "$HOME/.config/phone-remote"
 ```
 *(To keep your paired phone configuration, skip the final `rm -rf` line.)*
