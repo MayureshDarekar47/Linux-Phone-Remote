@@ -126,3 +126,29 @@ sudo apt remove --purge -y phone-remote
 rm -rf "$HOME/.config/phone-remote"
 ```
 *(To keep your paired phone configuration, skip the final `rm -rf` line.)*
+
+---
+
+## Remote Access via Tailscale (Control from Anywhere)
+
+Want to use **Phone Remote** over mobile data or a different Wi-Fi network without port forwarding? Use **Tailscale** (free encrypted private mesh network).
+
+### 1. Install Tailscale on your Linux laptop
+```bash
+curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up
+```
+Check your laptop's Tailscale IP (`100.x.x.x`):
+```bash
+tailscale ip -4
+```
+
+### 2. Install Tailscale on your Android phone
+1. Install **Tailscale** from the Google Play Store.
+2. Sign in with the **same account** you used on your laptop.
+3. Toggle Tailscale **ON**.
+
+### 3. Connect in Phone Remote
+- If already paired on local Wi-Fi/Hotspot, Phone Remote **automatically detects & saves your laptop's `100.x.x.x` Tailscale IP** and connects seamlessly when you're away.
+- For manual pairing over Tailscale, connect to `http://<laptop-tailscale-ip>:8765` (replace with the IP from `tailscale ip -4`).
+
+*(Optional firewall note: if `ufw` is active and Tailscale traffic is blocked, run `sudo ufw allow in on tailscale0 to any port 8765 proto tcp`.)*
