@@ -38,11 +38,12 @@ curl -fL --progress-bar \
 
 # Verify downloaded package includes native binary matching host Python version
 PY_TAG="cpython-$(printf '%s' "$PY_VER" | tr -d '.')"
-if ! dpkg-deb -c "$DEB_PATH" | grep -q "_pr_server\.$PY_TAG"; then
+DEB_LIST="$(dpkg-deb -c "$DEB_PATH")"
+if ! printf '%s\n' "$DEB_LIST" | grep -q "_pr_server\.$PY_TAG"; then
   echo ""
   echo "⚠️  Current release does not include a binary for Python $PY_VER yet." >&2
   echo "    Available builds:" >&2
-  dpkg-deb -c "$DEB_PATH" | grep -oE "_pr_server\.cpython-[0-9]+" | sort -u >&2 || true
+  printf '%s\n' "$DEB_LIST" | grep -oE "_pr_server\.cpython-[0-9]+" | sort -u >&2 || true
   exit 1
 fi
 
