@@ -60,7 +60,7 @@ echo "  Detected Python  : $PY_VER"
 if [ "$PKG_MGR" = "apt" ]; then
   DEB_PATH="$TMPDIR/phone-remote-linux.deb"
   echo "→ Downloading latest Phone Remote (.deb) …"
-  curl -fL --progress-bar \
+  curl -fL --http1.1 --retry 5 --retry-delay 2 --retry-all-errors --progress-bar \
     "https://github.com/$REPO_SLUG/releases/latest/download/phone-remote-linux.deb" \
     -o "$DEB_PATH"
 
@@ -101,7 +101,7 @@ else
 
   TAR_PATH="$TMPDIR/phone-remote-linux-x86_64.tar.gz"
   echo "→ Downloading latest Phone Remote (portable x86_64) …"
-  curl -fL --progress-bar \
+  curl -fL --http1.1 --retry 5 --retry-delay 2 --retry-all-errors --progress-bar \
     "https://github.com/$REPO_SLUG/releases/latest/download/phone-remote-linux-x86_64.tar.gz" \
     -o "$TAR_PATH"
 
